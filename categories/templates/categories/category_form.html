@@ -1,0 +1,202 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Add Category | Pharmacy ERP{% endblock %}
+
+{% block topbar %}
+<header class="sticky top-0 z-20 flex h-20 items-center justify-between border-b border-slate-200 bg-white px-8">
+    <div>
+        <h2 class="text-lg font-bold text-slate-800">Add Category</h2>
+        <p class="text-xs text-slate-500">Create and organize inventory categories</p>
+    </div>
+
+    <div class="text-sm font-medium text-slate-600">
+        {{ request.user.username }}
+    </div>
+</header>
+{% endblock %}
+
+{% block content %}
+
+<div class="mx-auto max-w-5xl">
+
+    <!-- BREADCRUMB -->
+    <div class="mb-6 flex items-center gap-2 text-sm">
+        <a href="{% url 'category_list' %}" class="text-slate-500 hover:text-emerald-600">
+            Categories
+        </a>
+        <span class="text-slate-400">/</span>
+        <span class="font-medium text-slate-800">Add Category</span>
+    </div>
+
+    <!-- PAGE HEADING -->
+    <div class="mb-7 flex flex-wrap items-center justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-slate-800">Create New Category</h1>
+            <p class="mt-1 text-sm text-slate-500">
+                Enter the details below to create a new inventory category.
+            </p>
+        </div>
+
+        <a href="{% url 'category_list' %}"
+           class="rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
+            Back to Categories
+        </a>
+    </div>
+
+    <!-- CATEGORY FORM -->
+    <form method="post" class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+
+        {% csrf_token %}
+
+        <div class="flex items-center gap-4 border-b border-slate-100 px-8 py-6">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                          d="M12 4v16m8-8H4"/>
+                </svg>
+            </div>
+
+            <div>
+                <h2 class="text-base font-bold text-slate-800">Category Details</h2>
+                <p class="mt-1 text-sm text-slate-500">
+                    Add the information needed to organize your products.
+                </p>
+            </div>
+        </div>
+
+        <div class="space-y-8 p-8">
+
+            {% if form.non_field_errors %}
+                <div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <!-- GENERAL INFORMATION -->
+            <section>
+                <div class="mb-5">
+                    <h3 class="text-sm font-bold text-slate-800">General Information</h3>
+                    <p class="mt-1 text-xs text-slate-500">Basic details about this category.</p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+                    <div>
+                        <label for="{{ form.name.id_for_label }}" class="mb-2 block text-sm font-semibold text-slate-700">
+                            Category Name <span class="text-rose-500">*</span>
+                        </label>
+                        {{ form.name }}
+                        {% for error in form.name.errors %}
+                            <p class="mt-2 text-xs font-medium text-rose-600">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div>
+                        <label for="{{ form.domain.id_for_label }}" class="mb-2 block text-sm font-semibold text-slate-700">
+                            Category Domain <span class="text-rose-500">*</span>
+                        </label>
+                        {{ form.domain }}
+                        {% for error in form.domain.errors %}
+                            <p class="mt-2 text-xs font-medium text-rose-600">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label for="{{ form.description.id_for_label }}" class="mb-2 block text-sm font-semibold text-slate-700">
+                            Description
+                        </label>
+                        {{ form.description }}
+                        {% for error in form.description.errors %}
+                            <p class="mt-2 text-xs font-medium text-rose-600">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                </div>
+            </section>
+
+            <div class="border-t border-slate-100"></div>
+
+            <!-- CLASSIFICATION -->
+            <section>
+                <div class="mb-5">
+                    <h3 class="text-sm font-bold text-slate-800">Classification</h3>
+                    <p class="mt-1 text-xs text-slate-500">Optional category settings.</p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+
+                    <div>
+                        <label for="{{ form.tax_code.id_for_label }}" class="mb-2 block text-sm font-semibold text-slate-700">
+                            Tax Code
+                        </label>
+                        {{ form.tax_code }}
+                        {% for error in form.tax_code.errors %}
+                            <p class="mt-2 text-xs font-medium text-rose-600">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    <div>
+                        <label for="{{ form.parent.id_for_label }}" class="mb-2 block text-sm font-semibold text-slate-700">
+                            Parent Category
+                        </label>
+                        {{ form.parent }}
+                        <p class="mt-2 text-xs text-slate-500">Leave empty for a main category.</p>
+                        {% for error in form.parent.errors %}
+                            <p class="mt-2 text-xs font-medium text-rose-600">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                </div>
+            </section>
+
+            <div class="border-t border-slate-100"></div>
+
+            <!-- CATEGORY STATUS -->
+            <section>
+                <div class="flex flex-col gap-4 rounded-xl border border-slate-200 bg-slate-50/70 p-5 sm:flex-row sm:items-center sm:justify-between">
+
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-800">Category Status</h3>
+                        <p class="mt-1 text-xs text-slate-500">
+                            Choose whether this category should be available for use.
+                        </p>
+                    </div>
+
+                    <label for="{{ form.is_active.id_for_label }}" class="flex cursor-pointer items-center gap-3 rounded-lg border border-slate-200 bg-white px-4 py-3">
+                        {{ form.is_active }}
+                        <span class="text-sm font-semibold text-slate-700">Active</span>
+                    </label>
+
+                </div>
+
+                {% for error in form.is_active.errors %}
+                    <p class="mt-2 text-xs font-medium text-rose-600">{{ error }}</p>
+                {% endfor %}
+            </section>
+
+        </div>
+
+        <!-- FORM FOOTER -->
+        <div class="flex flex-row items-center justify-end gap-3 border-t border-slate-100 bg-slate-50/70 px-6 py-4">
+
+            <a href="{% url 'category_list' %}"
+               class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100">
+                Cancel
+            </a>
+
+            <button type="submit"
+                    class="inline-flex items-center justify-center rounded-lg px-4 py-2 text-xs font-semibold !text-white transition focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+                    style="background-color: #059669;"
+                    onmouseover="this.style.backgroundColor='#047857'"
+                    onmouseout="this.style.backgroundColor='#059669'">
+                Save Category
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

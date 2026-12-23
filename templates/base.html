@@ -1,0 +1,41 @@
+
+{% load tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Pharmacy ERP{% endblock %}</title>
+
+    {% tailwind_css %}
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body class="min-h-screen bg-slate-100 text-slate-800 antialiased">
+
+    <div class="flex min-h-screen">
+
+        <!-- SHARED SIDEBAR -->
+        {% include 'partials/sidebar.html' %}
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="ml-64 flex min-h-screen min-w-0 flex-1 flex-col">
+
+            <!-- PAGE TOPBAR -->
+            {% block topbar %}{% endblock %}
+
+            <!-- PAGE CONTENT -->
+            <main class="flex-1 p-8">
+                {% block content %}{% endblock %}
+            </main>
+
+        </div>
+
+    </div>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

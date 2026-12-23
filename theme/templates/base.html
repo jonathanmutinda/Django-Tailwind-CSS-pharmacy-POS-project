@@ -1,0 +1,38 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Django Tailwind</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+      {% load tailwind_tags %}
+    {% tailwind_css %}
+</head>
+
+<body class="bg-gray-50 text-black font-serif leading-normal tracking-normal">
+    <div class="min-h-screen bg-workspace p-8">
+    <div class="erp-card p-6">
+        <h1 class="erp-page-title">Pharmacy Dashboard</h1>
+
+        <p class="erp-muted mt-2">
+            Your pharmacy design system is connected.
+        </p>
+
+        <button class="erp-btn-primary mt-4">
+            Add Medicine
+        </button>
+
+        <span class="erp-badge-success ml-3">
+            In Stock
+        </span>
+    </div>
+</div>
+
+<div class="container mx-auto">
+    <section class="flex items-center justify-center h-screen">
+        <h1 class="text-5xl">Django + Tailwind = ❤️</h1>
+    </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,145 @@
+
+{% load tailwind_tags %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Pharmacy ERP</title>
+    {% tailwind_css %}
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-slate-100 px-4 py-8">
+
+    <main class="w-full max-w-md rounded-2xl bg-white p-6 sm:p-8 shadow-[0px_0px_20px_0px] shadow-black/10">
+
+        <!-- Branding -->
+        <div class="flex flex-col items-center text-center mb-8">
+
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-[#103B46] text-white text-xl font-bold mb-3">
+                P
+            </div>
+
+            <h1 class="text-sm font-bold tracking-[0.15em] text-[#103B46]">
+                PHARMACY ERP
+            </h1>
+
+            <p class="mt-1 text-xs text-slate-400">
+                Employee Management Portal
+            </p>
+
+        </div>
+
+        <!-- Welcome heading -->
+        <div class="mb-7 text-center">
+
+            <h2 class="text-2xl font-semibold text-slate-800">
+                Welcome back
+            </h2>
+
+            <p class="mt-2 text-sm text-slate-500">
+                Sign in to continue to your workspace
+            </p>
+
+        </div>
+
+        <!-- Authentication messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Login form -->
+        <form method="POST" class="space-y-5">
+
+            {% csrf_token %}
+
+            <!-- Username -->
+            <div>
+                <label for="username" class="mb-2 block text-sm font-medium text-slate-700">
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required
+                    autofocus
+                    class="w-full rounded-full border border-slate-200 bg-transparent px-5 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#103B46] focus:ring-4 focus:ring-[#103B46]/10"
+                >
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label for="password" class="mb-2 block text-sm font-medium text-slate-700">
+                    Password
+                </label>
+
+                <div class="relative">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                        class="w-full rounded-full border border-slate-200 bg-transparent px-5 py-3 pr-16 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#103B46] focus:ring-4 focus:ring-[#103B46]/10"
+                    >
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        class="absolute right-5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-500 hover:text-[#103B46]"
+                    >
+                        Show
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Sign in -->
+            <button
+                type="submit"
+                class="mt-2 w-full rounded-full bg-[#103B46] py-3 text-sm font-semibold text-white shadow-md shadow-teal-900/10 transition hover:bg-[#174F5C] focus:outline-none focus:ring-4 focus:ring-[#103B46]/20"
+            >
+                Sign In to Workspace
+            </button>
+
+        </form>
+
+        <!-- Footer -->
+        <div class="mt-8 border-t border-slate-100 pt-5 text-center">
+            <p class="text-xs text-slate-400">
+                Secure Employee Access
+            </p>
+
+            <p class="mt-2 text-xs text-slate-400">
+                Pharmacy Management System
+            </p>
+        </div>
+
+    </main>
+
+    <!-- Password visibility -->
+    <script>
+        const passwordInput = document.getElementById('password');
+        const togglePassword = document.getElementById('togglePassword');
+
+        togglePassword.addEventListener('click', function () {
+            const hidden = passwordInput.type === 'password';
+
+            passwordInput.type = hidden ? 'text' : 'password';
+            togglePassword.textContent = hidden ? 'Hide' : 'Show';
+        });
+    </script>
+
+</body>
+</html>

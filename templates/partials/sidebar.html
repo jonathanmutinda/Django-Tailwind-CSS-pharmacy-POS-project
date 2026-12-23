@@ -1,0 +1,103 @@
+ <!-- SIDEBAR -->
+    <aside class="fixed inset-y-0 left-0 z-30 flex w-64 flex-col bg-[#103B46] text-white">
+
+        <div class="flex h-20 items-center gap-3 border-b border-white/10 px-6">
+            <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400 text-lg font-bold text-[#103B46]">
+                P
+            </div>
+            <div>
+                <h1 class="text-sm font-bold tracking-wider">PHARMACY ERP</h1>
+                <p class="text-xs text-teal-200">Management System</p>
+            </div>
+        </div>
+
+        <nav class="min-h-0 flex-1 space-y-7 overflow-y-auto overscroll-contain px-4 py-6">
+
+            <div>
+                <p class="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-teal-300">
+                    Main Menu
+                </p>
+                <div class="space-y-1">
+                    <a href="{% url 'dashboard' %}"
+                       class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-teal-100 transition hover:bg-white/10">
+                        <span>▦</span> Dashboard
+                    </a>
+                    <a href="#"
+                       class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-teal-100 transition hover:bg-white/10">
+                        <span>▣</span> Point of Sale
+                    </a>
+                    <a href="#"
+                       class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-teal-100 transition hover:bg-white/10">
+                        <span>▤</span> Sales History
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <p class="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-teal-300">
+                    Catalog & Inventory
+                </p>
+                <div class="space-y-1">
+                    <a href="{% url 'category_list' %}"
+   class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition
+   {% if active_menu == 'categories' %}
+       bg-emerald-500/20 text-emerald-300
+   {% else %}
+       text-slate-300 hover:bg-white/10 hover:text-white
+   {% endif %}">
+    Categories
+</a>
+                    <a href="#"
+                       class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-teal-100 transition hover:bg-white/10">
+                        <span>▤</span> Drugs & Batches
+                    </a>
+                    <a href="#"
+                       class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-teal-100 transition hover:bg-white/10">
+                        <span>◷</span> Expiry Watchlist
+                    </a>
+                    <a href="#"
+                       class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-teal-100 transition hover:bg-white/10">
+                        <span>▧</span> Stock Management
+                    </a>
+                </div>
+            </div>
+
+            <div>
+                <p class="mb-3 px-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-teal-300">
+                    Management
+                </p>
+                <div class="space-y-1">
+                    <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-teal-100 hover:bg-white/10">
+                        <span>♙</span> Customers
+                    </a>
+                    <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-teal-100 hover:bg-white/10">
+                        <span>♧</span> Suppliers
+                    </a>
+                    <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-teal-100 hover:bg-white/10">
+                        <span>▥</span> Reports
+                    </a>
+                    <a href="#" class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-teal-100 hover:bg-white/10">
+                        <span>⚙</span> Settings
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="border-t border-white/10 p-4">
+            <div class="flex items-center gap-3 rounded-xl bg-white/5 p-3">
+                <div class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-400 font-semibold text-[#103B46]">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <div class="min-w-0 flex-1">
+                    <p class="truncate text-sm font-semibold">
+                        {{ request.user.get_full_name|default:request.user.username }}
+                    </p>
+                    <p class="text-xs text-teal-300">{{ request.user.get_role_display }}</p>
+                </div>
+            </div>
+            <a href="{% url 'logout' %}"
+               class="mt-3 flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-teal-200 hover:bg-white/10">
+                <span>↪</span> Sign out
+            </a>
+        </div>
+    </aside>
